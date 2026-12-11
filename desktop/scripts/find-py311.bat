@@ -1,0 +1,1 @@
+cmd /c "py -3.11 -c `"import sys; print(sys.executable)`""

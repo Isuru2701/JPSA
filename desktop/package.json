@@ -1,0 +1,88 @@
+{
+  "name": "self-authoring-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop app for the Self-Authoring programmes and Big Five (OCEAN) assessment",
+  "author": "Self-Authoring",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "build:api": "node scripts/build-api.mjs",
+    "build:native": "electron-rebuild -f -m . -o better-sqlite3",
+    "build": "pnpm build:native && pnpm build:api && pnpm build:web",
+    "dev": "electron .",
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.1",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/rate-limit": "^11.1.0",
+    "@fastify/static": "^8.0.0",
+    "@self-authoring/shared": "file:vendor/shared",
+    "bcrypt": "^5.1.1",
+    "better-sqlite3": "^12.11.1",
+    "fastify": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "openai": "^4.104.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/node": "^22.13.10",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.8.2"
+  },
+  "build": {
+    "appId": "com.selfauthoring.desktop",
+    "productName": "Self-Authoring",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "node_modules/**/*",
+      "!**/*.map",
+      "!**/*.ts"
+    ],
+    "asarUnpack": [
+      "node_modules/**/*",
+      "dist/api/**/*",
+      "dist/web/**/*"
+    ],
+    "win": {
+      "icon": "build-resources/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "extraResources": [
+      {
+        "from": "build-resources/icon.ico",
+        "to": "icon.ico"
+      }
+    ]
+  }
+}
